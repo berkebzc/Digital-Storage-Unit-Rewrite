@@ -1,0 +1,8 @@
+<Project>
+  <!-- Keep intermediate build files out of the mod folder: the game uploads the whole folder to the Workshop. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$([System.IO.Path]::GetTempPath())DigitalStorageUnit\obj\</BaseIntermediateOutputPath>
+    <!-- No local paths in the published dll/pdb -->
+    <PathMap>$(BaseIntermediateOutputPath)=obj\,$(MSBuildProjectDirectory)\=src\</PathMap>
+  </PropertyGroup>
+</Project>
