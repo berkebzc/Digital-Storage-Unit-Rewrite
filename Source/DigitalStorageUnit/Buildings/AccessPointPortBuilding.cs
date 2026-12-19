@@ -23,6 +23,8 @@ public class AccessPointPortBuilding : ABasePortDsuBuilding
 
     public bool CanProvide => IsOperational;
 
+    protected override bool ForwardsToDsu => true;
+
     public override bool BlocksPawnInput(Thing t)
     {
         if (t.Spawned && t.Map == Map && t.Position == Position) return false;

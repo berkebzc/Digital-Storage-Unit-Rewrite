@@ -28,6 +28,24 @@ internal static class Patch_BuildingStorage_Accepts
 }
 
 /// <summary>
+/// The vanilla search for a store cell only looks at the storage settings and never calls Accepts().
+/// Without this check a DSU that is full / unpowered / closed for pawns (and its ports, and every output bus)
+/// is still picked as the best destination; the haul job then fails right away because Accepts() says no, and
+/// pawns retry forever instead of using another storage.
+/// </summary>
+[HarmonyPatch(typeof(StoreUtility), nameof(StoreUtility.IsGoodStoreCell))]
+internal static class Patch_StoreUtility_IsGoodStoreCell
+{
+    private static bool Prefix(IntVec3 c, Map map, Thing t, ref bool __result)
+    {
+        if (t == null || map == null || !c.InBounds(map)) return true;
+        if (c.GetEdifice(map) is not IDsuPawnInputBlocker blocker || !blocker.BlocksPawnInput(t)) return true;
+        __result = false;
+        return false;
+    }
+}
+
+/// <summary>
 /// Building_Storage.GetGizmos adds a "select stored thing" gizmo for every stored stack when a single
 /// storage is selected. For a DSU with hundreds of stacks this kills the UI, so that block is skipped.
 /// Inserted check:  if (IsDsu(this)) goto endOfThatBlock;

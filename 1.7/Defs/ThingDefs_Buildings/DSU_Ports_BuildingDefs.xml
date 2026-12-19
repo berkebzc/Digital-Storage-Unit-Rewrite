@@ -64,7 +64,7 @@
     </ThingDef>
 
     <!--============================== Output Bus ==============================-->
-    <ThingDef ParentName="DSU_PortBase">
+    <ThingDef Name="DSU_OutputBusBase" ParentName="DSU_PortBase">
         <defName>DSU_OutputBus_Building</defName>
         <label>DSU Output Bus</label>
         <description>An output bus for the Digital Storage Unit. It pushes the items allowed by its own storage settings out of the DSU onto its work cell (its own cell or an adjacent one, e.g. a hopper). Supports minimum / maximum amounts.</description>

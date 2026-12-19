@@ -4,5 +4,6 @@
     <li>1.7</li>
     <li IfModActive="skyarkhangel.HSK">1.7/Compat/Core_SK</li>
     <li IfModActive="LWM.DeepStorage">1.7/Compat/LWM_DeepStorage</li>
+    <li IfModActive="rimfridge.kv.rw">1.7/Compat/RimFridge</li>
   </v1.7>
 </loadFolders>

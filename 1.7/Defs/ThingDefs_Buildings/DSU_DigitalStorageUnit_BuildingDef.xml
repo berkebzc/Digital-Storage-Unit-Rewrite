@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
     <!--==================== Digital Storage Unit ====================-->
-    <ThingDef ParentName="DSU_BuildingBase">
+    <ThingDef Name="DSU_DigitalStorageUnitBase" ParentName="DSU_BuildingBase">
         <defName>DSU_DigitalStorageUnit_Building</defName>
         <label>Digital Storage Unit</label>
         <description>A matter-energy conversion based storage unit which can hold a large number of stacks, consuming power per stack of items.\nIn the event of a power outage, items already inside will be safe, but the DSU will not be able to store more.\nIf the DSU is deconstructed or destroyed, its contents are spilled around it.</description>

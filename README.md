@@ -22,6 +22,11 @@ defNames, thing class names (`DigitalStorageUnit.*`) and the main save keys (`bo
 * Items tab rebuilds only on content change (throttled) and draws only visible rows.
 * Power draw recomputed only when content changed; ports and DSU use MapMeshOnly graphics.
 
+## RimFridge
+When RimFridge (`rimfridge.kv.rw`) is active, `1.7/Compat/RimFridge` adds a refrigerated DSU and a refrigerated
+Output Bus. Cooling is done by RimFridge's `CompRefrigerator`, driven by `DsuRefrigerationComp`.
+The textures come from Project RimFactory Revived (MIT).
+
 ## Not ported (yet)
 * Bill ingredient search radius fix (counts DSU items via access point distance).
 * LWM Deep Storage storage comps on DSU (only the architect category patch is kept).

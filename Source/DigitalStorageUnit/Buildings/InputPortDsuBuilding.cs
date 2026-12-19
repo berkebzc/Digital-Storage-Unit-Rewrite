@@ -17,6 +17,8 @@ public class InputPortDsuBuilding : ABasePortDsuBuilding
 
     protected override Color PortColor(ModExtensionPortColor ext) => ext.inColor;
 
+    protected override bool ForwardsToDsu => true;
+
     public override bool BlocksPawnInput(Thing t)
     {
         if (t.Spawned && t.Map == Map && t.Position == Position) return false;

@@ -48,6 +48,7 @@ public class DigitalStorageUnitBuilding : Building_Storage, IRenameable, IDsuPaw
     private int capacityCache;
     private bool isRegistered;
     private bool needsConsolidate;
+    private float? basePowerOverride;
 
     /// <summary>Incremented on every content change. UI caches compare against it.</summary>
     public int Version { get; private set; }
@@ -97,6 +98,13 @@ public class DigitalStorageUnitBuilding : Building_Storage, IRenameable, IDsuPaw
     public void InvalidateCapacity() => capacityCacheTick = -99999;
 
     public float FillRatio => Capacity <= 0 ? 1f : Mathf.Clamp01((float)stored.Count / Capacity);
+
+    /// <summary>
+    /// Everything is consolidated onto the center cell, so the cells must report the real capacity.
+    /// With the def value (1) the center cell only ever offers the space left in partial stacks: as soon as
+    /// the other cells are reserved, haulers get jobs for a handful of items - or a single one.
+    /// </summary>
+    public override int MaxItemsInCell => Spawned ? Mathf.Max(base.MaxItemsInCell, Capacity) : base.MaxItemsInCell;
 
     public bool CanStoreMore => Spawned && Powered && stored.Count < Capacity;
 
@@ -412,12 +420,19 @@ public class DigitalStorageUnitBuilding : Building_Storage, IRenameable, IDsuPaw
     }
 
     // ---------------------------------------------------------------- power
+    /// <summary>Variable base consumption (cooling). The per-stack consumption is added on top of it.</summary>
+    internal void SetBasePowerConsumption(float watts)
+    {
+        basePowerOverride = watts;
+        UpdatePower(force: true);
+    }
+
     private void UpdatePower(bool force)
     {
         if (power == null) return;
         if (!powerDirty && !force) return;
         powerDirty = false;
-        var desired = -(power.Props.PowerConsumption + stored.Count * DigitalStorageUnitMod.Settings.EnergyPerStack);
+        var desired = -((basePowerOverride ?? power.Props.PowerConsumption) + stored.Count * DigitalStorageUnitMod.Settings.EnergyPerStack);
         if (Mathf.Abs(power.PowerOutput - desired) > 0.01f) power.PowerOutput = desired;
     }
 

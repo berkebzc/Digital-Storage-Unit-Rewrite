@@ -3,7 +3,7 @@
     <name>Digital Storage Unit (1.7 Rewrite)</name>
     <packageId>dsu.rewrite.digitalstorageunit</packageId>
     <author>berkebzc</author>
-    <modVersion IgnoreIfNoMatchingField="True">2.0.0</modVersion>
+    <modVersion IgnoreIfNoMatchingField="True">2.1.0</modVersion>
     <url>https://github.com/berkebzc/Digital-Storage-Unit-Rewrite</url>
     <description>A ground-up, performance focused rewrite of Digital Storage Unit for RimWorld 1.7.
 
@@ -15,6 +15,8 @@ What changed compared to the original:
 - O(1) cell grid lookup for hiding items, no Thing.set_Position patch, no reachability patch.
 - Items tab only rebuilds when contents change and draws only visible rows.
 - Same defNames and class names as the original - existing saves keep their DSUs.
+
+With RimFridge installed, a refrigerated DSU and a refrigerated Output Bus are available too.
 
 Based on Project RimFactory Revived (MIT) and the original Digital Storage Unit by Johnson1893 (MIT). Big thanks to both teams!</description>
 
@@ -37,6 +39,7 @@ Based on Project RimFactory Revived (MIT) and the original Digital Storage Unit 
         <li>skyarkhangel.HSK</li>
         <li>Mehni.PickUpAndHaul</li>
         <li>LWM.DeepStorage</li>
+        <li>rimfridge.kv.rw</li>
         <li>oskarpotocki.vanillafactionsexpanded.core</li>
         <li>adaptive.storage.framework</li>
         <li>spdskatr.projectrimfactory</li>

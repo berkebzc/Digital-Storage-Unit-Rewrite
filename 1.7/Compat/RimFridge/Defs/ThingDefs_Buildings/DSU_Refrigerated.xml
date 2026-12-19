@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- Only loaded while RimFridge is active (see LoadFolders.xml). -->
+
+    <!--==================== Refrigerated Digital Storage Unit ====================-->
+    <ThingDef ParentName="DSU_DigitalStorageUnitBase">
+        <defName>DSU_RefrigeratedDSU_Building</defName>
+        <label>Refrigerated Digital Storage Unit</label>
+        <description>A refrigerated version of the Digital Storage Unit that keeps food and other perishables cold. The target temperature can be adjusted. Consumes power for cooling in addition to the power per stack of items.\nIn the event of a power outage, items already inside will slowly warm up, and the DSU will not be able to store more.\nIf the DSU is deconstructed or destroyed, its contents are spilled around it.</description>
+        <graphicData>
+            <texPath>Storage/DSU_CoolDSU</texPath>
+        </graphicData>
+        <statBases>
+            <MarketValue>10900</MarketValue>
+        </statBases>
+        <building>
+            <defaultStorageSettings Inherit="False">
+                <priority>Normal</priority>
+                <filter>
+                    <categories>
+                        <li>Foods</li>
+                        <li>AnimalProductRaw</li>
+                        <li>PlantMatter</li>
+                        <li>Medicine</li>
+                        <li>Drugs</li>
+                        <li>BodyParts</li>
+                        <li>Corpses</li>
+                    </categories>
+                    <specialFiltersToDisallow>
+                        <li>AllowRotten</li>
+                    </specialFiltersToDisallow>
+                </filter>
+            </defaultStorageSettings>
+        </building>
+        <costList>
+            <Silver>20</Silver>
+        </costList>
+        <researchPrerequisites>
+            <li>AirConditioning</li>
+        </researchPrerequisites>
+        <comps Inherit="False">
+            <li Class="CompProperties_Glower">
+                <glowRadius>6</glowRadius>
+                <glowColor>(115,198,206,0)</glowColor>
+            </li>
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <shortCircuitInRain>true</shortCircuitInRain>
+                <basePowerConsumption>500</basePowerConsumption>
+            </li>
+            <li Class="CompProperties_Flickable"/>
+            <li>
+                <compClass>DigitalStorageUnit.DsuDropAdjustComp</compClass>
+            </li>
+            <li>
+                <compClass>DigitalStorageUnit.RenderLinksComp</compClass>
+            </li>
+            <li Class="DigitalStorageUnit.DsuHeaterCompProperties">
+                <HeatPerSecond>30</HeatPerSecond>
+                <MaxHeat>1000</MaxHeat>
+                <DamageAtHeat>200</DamageAtHeat>
+                <DamageMultiplier>0.1</DamageMultiplier>
+            </li>
+            <li Class="RimFridge.CompProperties_Refrigerator">
+                <drinksBestCold>
+                    <li>Beer</li>
+                </drinksBestCold>
+            </li>
+            <li>
+                <compClass>DigitalStorageUnit.DsuRefrigerationComp</compClass>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <!--==================== Refrigerated Output Bus ====================-->
+    <ThingDef ParentName="DSU_OutputBusBase">
+        <defName>DSU_RefrigeratedOutputBus_Building</defName>
+        <label>DSU Refrigerated Output Bus</label>
+        <description>A refrigerated output bus for the Digital Storage Unit. Works like the normal output bus, but keeps the items lying on it cold. Items pushed onto an adjacent work cell are not cooled.</description>
+        <graphicData>
+            <texPath>Storage/DSU_IO_Fridge</texPath>
+        </graphicData>
+        <statBases>
+            <MarketValue>1900</MarketValue>
+        </statBases>
+        <researchPrerequisites>
+            <li>AirConditioning</li>
+        </researchPrerequisites>
+        <comps Inherit="False">
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <basePowerConsumption>375</basePowerConsumption>
+            </li>
+            <li Class="CompProperties_Flickable"/>
+            <li Class="CompProperties_Glower">
+                <glowRadius>2.5</glowRadius>
+                <glowColor>(89,188,255,0)</glowColor>
+            </li>
+            <li>
+                <compClass>DigitalStorageUnit.RenderLinksComp</compClass>
+            </li>
+            <li>
+                <compClass>DigitalStorageUnit.PortPositionComp</compClass>
+            </li>
+            <li Class="RimFridge.CompProperties_Refrigerator">
+                <drinksBestCold>
+                    <li>Beer</li>
+                </drinksBestCold>
+            </li>
+            <li>
+                <compClass>DigitalStorageUnit.DsuRefrigerationComp</compClass>
+            </li>
+        </comps>
+    </ThingDef>
+</Defs>

@@ -66,6 +66,15 @@ public abstract class ABasePortDsuBuilding : Building_Storage, IRenameable, IDsu
 
     public abstract bool BlocksPawnInput(Thing t);
 
+    /// <summary>
+    /// Ports that forward everything into the DSU offer the capacity of the DSU. Otherwise a leftover partial
+    /// stack on the port would limit haul jobs to the few items that still fit into that stack.
+    /// </summary>
+    protected virtual bool ForwardsToDsu => false;
+
+    public override int MaxItemsInCell =>
+        ForwardsToDsu && IsOperational ? Mathf.Max(base.MaxItemsInCell, BoundDsu.Capacity) : base.MaxItemsInCell;
+
     // ---------------------------------------------------------------- graphic
     public override Graphic Graphic
     {

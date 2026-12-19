@@ -124,6 +124,37 @@ public class DsuDropAdjustComp : ThingComp
     }
 }
 
+// ============================================================================ refrigeration (RimFridge)
+
+/// <summary>
+/// Drives RimFridge's CompRefrigerator on DSU buildings. That comp only works in CompTickRare, but DSU buildings
+/// use the normal ticker. It also overwrites the power output, so the DSU has to add its per-stack consumption again.
+/// The comp is looked up by name: there is no hard dependency on RimFridge.
+/// </summary>
+public class DsuRefrigerationComp : ThingComp
+{
+    private const string RefrigeratorTypeName = "RimFridge.CompRefrigerator";
+    private ThingComp refrigerator;
+    private CompPowerTrader power;
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        power = parent.GetComp<CompPowerTrader>();
+        refrigerator = parent.AllComps.Find(c => c.GetType().FullName == RefrigeratorTypeName);
+        if (refrigerator == null)
+            Log.ErrorOnce("[DSU] " + parent.def.defName + ": " + RefrigeratorTypeName + " not found, it will not cool.", 0x5D5A12);
+    }
+
+    public override void CompTick()
+    {
+        base.CompTick();
+        if (refrigerator == null || !parent.Spawned || !parent.IsHashIntervalTick(GenTicks.TickRareInterval)) return;
+        refrigerator.CompTickRare();
+        if (power != null && parent is DigitalStorageUnitBuilding dsu) dsu.SetBasePowerConsumption(-power.PowerOutput);
+    }
+}
+
 // ============================================================================ heater (hard mode)
 
 public class DsuHeaterCompProperties : CompProperties
